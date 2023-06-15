@@ -1,6 +1,4 @@
 
-# API Reference
-
 ## debug_print
 
     print a message if PyViewer works in debug mode.
