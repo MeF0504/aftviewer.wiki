@@ -13,33 +13,35 @@ usage: pyviewer [-h]
                 [-v | -k [KEY ...] | -i | -c]
                 file
 
-show the constitution of a file. support file types ... hdf5, pickle, numpy, np_pickle,
-tar, zip, sqlite3, raw_image, jupyter, xpm
+show the constitution of a file. support file types ... hdf5, pickle, numpy,
+np_pickle, tar, zip, sqlite3, raw_image, jupyter, xpm
 
 positional arguments:
-  file                  [input file] | update [update pyviewer] | config_list [show the
-                        current optional configuration] | help [show the detailed help
-                        of each type]
+  file                  input file
 
 options:
   -h, --help            show this help message and exit
   -t {hdf5,pickle,numpy,np_pickle,tar,zip,sqlite3,raw_image,jupyter,xpm}, --type {hdf5,pickle,numpy,np_pickle,tar,zip,sqlite3,raw_image,jupyter,xpm}
-                        specify the file type. "pyviewer help -t TYPE" will show the
-                        detailed help.
+                        specify the file type. "pyviewer help -t TYPE" will
+                        show the detailed help.
   -iv IMAGE_VIEWER, --image_viewer IMAGE_VIEWER
                         set image viewer. Supported args are 'matplotlib' (use
-                        matplotlib.pyplot.imshow), 'PIL' (use PIL.Image.show), 'OpenCV'
-                        (use cv2.imshow), and other string is treated as an external
-                        command (e.g. gosr, open).
+                        matplotlib.pyplot.imshow), 'PIL' (use PIL.Image.show),
+                        'OpenCV' (use cv2.imshow), and other string is treated
+                        as an external command (e.g. gosr, open).
   --encoding ENCODING   specify the encoding format.
   --ask_password, -p    ask for the password for the file if needed.
   -v, --verbose         show details
   -k [KEY ...], --key [KEY ...]
-                        specify the key name to show. If no key is specified, return the
-                        list of keys.
+                        specify the key name to show. If no key is specified,
+                        return the list of keys.
   -i, --interactive     open a file with interactive mode.
   -c, --interactive_cui
                         open a file with interactive CUI mode.
+
+PyViewer has some subcommands, 'pyviewer update' updates this command,
+'pyviewer config_list' shows the current optional configuration, and 'pyviewer
+help -t TYPE' shows the detailed help of each type.
 ```
 
 
