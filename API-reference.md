@@ -11,7 +11,7 @@
     Returns
     -------
     None
-
+    
 
 ## args_chk
 
@@ -20,7 +20,7 @@
 
     Parameters
     ----------
-    args: argparse.ArgumentParser
+    args: Args
         The arguments given by the command line.
     attr: str
         The attribute to check that is set from the command line.
@@ -29,7 +29,7 @@
     -------
     bool
         Return True if the attribute is set correctly.
-
+    
 
 ## cprint
 
@@ -54,7 +54,7 @@
     Returns
     -------
     None
-
+    
 
 ## print_key
 
@@ -68,7 +68,7 @@
     Returns
     -------
     None
-
+    
 
 ## get_col
 
@@ -86,7 +86,7 @@
         foreground color id. If the name is incorrect, return None.
     Union[str, int, None]
         foreground color id. If the name is incorrect, return None.
-
+    
 
 ## set_numpy_format
 
@@ -101,7 +101,7 @@
     Returns
     -------
     None
-
+    
 
 ## interactive_view
 
@@ -111,7 +111,7 @@
     ----------
     fname: str
         An opened file name.
-    get_contents: Callable[[str], Tuple[List[str], List[str]]]
+    get_contents: Callable[[PurePath], Tuple[List[str], List[str]]]
         A function to get lists of directories and files.
         The argument is the path to an item.
         The first return value is a list of directory names,
@@ -130,7 +130,7 @@
     Returns
     -------
     None
-
+    
 
 ## run_system_cmd
 
@@ -145,7 +145,7 @@
     -------
     bool
         Return True if the command succeeded, otherwise False.
-
+    
 
 ## show_opts
 
@@ -158,7 +158,7 @@
     Returns
     -------
     None
-
+    
 
 ## get_image_viewer
 
@@ -174,7 +174,7 @@
     -------
     str
         the name of image viewer.
-
+    
 
 ## is_image
 
@@ -189,7 +189,7 @@
     -------
     bool
         return True if the file is judged as an image file.
-
+    
 
 ## show_image_file
 
@@ -206,7 +206,7 @@
     -------
     bool
         Return True if the file opened successfully, otherwise False.
-
+    
 
 ## show_image_ndarray
 
@@ -226,7 +226,7 @@
     -------
     bool
         Return True if the image is shown successfully, otherwise False.
-
+    
 
 ## help_template
 
@@ -261,7 +261,7 @@
     -------
     str
         the help message.
-
+    
 
 ## interactive_cui
 
@@ -271,7 +271,7 @@
     ----------
     fname: str
         An opened file name.
-    get_contents: Callable[[str], Tuple[List[str], List[str]]]
+    get_contents: Callable[[PurePath], Tuple[List[str], List[str]]]
         A function to get lists of directories and files.
         The argument is the path to an item.
         The first return value is a list of directory names,
