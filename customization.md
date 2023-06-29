@@ -1,11 +1,12 @@
 
+# Introduction
 You can change some default values by creating `$XDG_CONFIG_HOME/pyviewer/setting.json` or `~/.config/pyviewer/setting.json`.
 This json file should contain one dictionary.
 
 Sample: [sample.json](https://github.com/MeF0504/pyviewer/blob/main/samples/sample.json)  
 Default values: [default.json](https://github.com/MeF0504/pyviewer/blob/main/pyviewerlib/core/default.json)
 
-## parameters
+# parameters
 
 ### "type"
 **type: dictionary**  
@@ -13,7 +14,7 @@ A dictionary to define the additional supporting types and their extension of fi
 A module name of an additional type is the key name of the dictionary, and the value is the string of extensions with separated by space.
 e.g. "png_sample": "png jpeg jpg".  
 Note that you need to put the additional module in the `pyviewerlib` directory.
-See the [Extension page](https://github.com/MeF0504/pyviewer/wiki/Extension) for detail.
+See the [[Extension page|Extension]] for detail.
 ### "image_viewer"
 **type: string**  
 The name of the method to show images.
@@ -31,13 +32,13 @@ Arguments used when the shell command is specified as the image viewer.
 Some special keywords are available; "%c" and "%s".
 "%c" is replaced by the command (image viewer).
 "%s" is replaced by the file path of the image.
-These arguments are passed to the [subprocess.run()](https://docs.python.org/ja/3/library/subprocess.html#subprocess.run) function after replacement.
+These arguments are passed to the [subprocess.run()](https://docs.python.org//3/library/subprocess.html#subprocess.run) function after replacement.
 Note that the file path does not necessarily match the file path given in the command line.
 In some types, an image file is extracted in a temporary directory.
 ### "system_cmd"
 **type: dictionary**  
 A setting to control the behavior when opening a file in interactive_cui mode.
-In interactive_cui mode, you can open a file with the system (shell) command through the [subprocess.run()](https://docs.python.org/ja/3/library/subprocess.html#subprocess.run) function by shift+↓ key.
+In interactive_cui mode, you can open a file with the system (shell) command through the [subprocess.run()](https://docs.python.org//3/library/subprocess.html#subprocess.run) function by shift+↓ key.
 This setting can specify the command and arguments of that.
 - "cmd"  
     **type: string/null**  
@@ -56,7 +57,7 @@ This option is overwritten by the '--encoding' command-line option.
 **type: string/null**  
 A module name to append additional command-line arguments.
 Note that you need to put this module in the `pyviewerlib` directory.
-See the [Extension page](https://github.com/MeF0504/pyviewer/wiki/Extension) for detail.
+See the [[Extension page|Extension]] for detail.
 ### "numpy_format"
 **type: dictionary**  
 A dictionary to specify the NumPy print format.

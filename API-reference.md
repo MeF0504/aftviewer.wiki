@@ -1,4 +1,10 @@
 
+# Introduction
+This page explain the API references to extend the PyViewer.
+Also see [[Extension page|Extension]].
+
+# Details
+
 ## debug_print
 
     print a message if PyViewer works in debug mode.
