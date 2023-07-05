@@ -236,7 +236,7 @@ Also see [[Extension page|Extension]].
 
 ## help_template
 
-    offer a template for help messages.
+    provide a template for help messages.
 
     Parameters
     ----------

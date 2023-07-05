@@ -1,12 +1,23 @@
 
 # Introduction
-You can change some default values by creating `$XDG_CONFIG_HOME/pyviewer/setting.json` or `~/.config/pyviewer/setting.json`.
-This json file should contain one dictionary.
+
+This page explain how to customize the PyViewer command.
+
+## setting.json
+
+You can change some default values by creating `setting.json` file.
+If PyViewer find `$XDG_CONFIG_HOME` variable, the path is
+`$XDG_CONFIG_HOME/pyviewer/setting.json`.
+Otherwise the path is
+`~/.config/pyviewer/setting.json`.
 
 Sample: [sample.json](https://github.com/MeF0504/pyviewer/blob/main/samples/sample.json)  
 Default values: [default.json](https://github.com/MeF0504/pyviewer/blob/main/pyviewerlib/core/default.json)
 
 # parameters
+
+This json file should contain one dictionary.
+The available keys are following.
 
 ### "type"
 **type: dictionary**  
