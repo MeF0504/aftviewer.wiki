@@ -26,17 +26,26 @@ A module name of an additional type is the key name of the dictionary, and the v
 e.g. "png_sample": "png jpeg jpg".  
 Note that you need to put the additional module in the `pyviewerlib` directory.
 See the [[Extension page|Extension]] for detail.
+
 ### "image_viewer"
 **type: string**  
 The name of the method to show images.
 The treatment of this option is the same as the command-line argument (-iv).
-If "PIL", "matplotlib", or "OpenCV" are set, use
+If "PIL", "matplotlib", or "cv2" are set, use
 [PIL.Image.show()](https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.show),
 [matplotlib.pyplot.imshow()](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html),
 or [cv2.imshow()](https://docs.opencv.org/) respectively.
 If another string is given, it is treated as a shell command.
 The detailed behavior of this shell command can be set by the "iv_exec_cmd" option.
 If the image viewer is specified in both the json file and a command-line argument, the command-line argument is applied.
+
+### "image_viewer_cui"
+**type: string**  
+This is the same as "image_viewer", but used when opening a file with CUI mode.
+If both "image_viewer" and "image_viewer_cui" are set, the value of "image_viewer_cui" is used in CUI mode and that of "image_viewer" is used in other cases.
+If this option is not set and "image_viewer" is set, the value of "image_viewer" is used in CUI mode and other cases.
+This option is useful when a shell command is set in "image_viewer" since a shell command is not supported in CUI mode.
+
 ### "iv_exec_cmd"
 **type: list of string**  
 Arguments used when the shell command is specified as the image viewer.
@@ -46,6 +55,7 @@ Some special keywords are available; "%c" and "%s".
 These arguments are passed to the [subprocess.run()](https://docs.python.org//3/library/subprocess.html#subprocess.run) function after replacement.
 Note that the file path does not necessarily match the file path given in the command line.
 In some types, an image file is extracted in a temporary directory.
+
 ### "system_cmd"
 **type: dictionary**  
 A setting to control the behavior when opening a file in interactive_cui mode.
@@ -59,21 +69,25 @@ If set to null, "start", "open" or "xdg-open" is set in Windows OS, macOS, and L
     **type: list of string**  
 Arguments used when opening a file with system command in interactive_cui mode.
 "%c" and "%s" are replaced like "iv_exec_cmd" case.
+
 ### "pickle_encoding"
 **type: string**  
 The encoding used to load the pickle file.
 If you mainly use pickle files made by Python2 script, please set "latin1".
 This option is overwritten by the '--encoding' command-line option.
+
 ### "add_args"
 **type: string/null**  
 A module name to append additional command-line arguments.
 Note that you need to put this module in the `pyviewerlib` directory.
 See the [[Extension page|Extension]] for detail.
+
 ### "numpy_format"
 **type: dictionary**  
 A dictionary to specify the NumPy print format.
 This dictionary is passed through to the numpy.set_printoptions() directly as a keyword argument.
 Please see the [NumPy document](https://numpy.org/doc/stable/reference/generated/numpy.set_printoptions.html) for available options.
+
 ### "color_config"
 **type: dictionary**  
 An option to set colors used in PyViewer (excepting interactive_cui mode).
@@ -113,6 +127,7 @@ color to highlight cell type in jupyter file.
 - "hdf5_type"  
     **type: [int/character/null, int/character/null]**  
 color to highlight attributes of data in hdf5 file.
+
 ### "cui_color_config"
 **type: dictionary**  
 An option to set colors in interactive_cui mode.
