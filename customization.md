@@ -28,7 +28,7 @@ Note that you need to put the additional module in the `pyviewerlib` directory.
 See the [[Extension page|Extension]] for detail.
 
 ### "image_viewer"
-**type: string**  
+**type: string/null**  
 The name of the method to show images.
 The treatment of this option is the same as the command-line argument (-iv).
 If "PIL", "matplotlib", or "cv2" are set, use
@@ -37,10 +37,11 @@ If "PIL", "matplotlib", or "cv2" are set, use
 or [cv2.imshow()](https://docs.opencv.org/) respectively.
 If another string is given, it is treated as a shell command.
 The detailed behavior of this shell command can be set by the "iv_exec_cmd" option.
+If null is set, search the possible modules from "PIL", "matplotlib", and "cv2".
 If the image viewer is specified in both the json file and a command-line argument, the command-line argument is applied.
 
 ### "image_viewer_cui"
-**type: string**  
+**type: string/null**  
 This is the same as "image_viewer", but used when opening a file with CUI mode.
 If both "image_viewer" and "image_viewer_cui" are set, the value of "image_viewer_cui" is used in CUI mode and that of "image_viewer" is used in other cases.
 If this option is not set and "image_viewer" is set, the value of "image_viewer" is used in CUI mode and other cases.
