@@ -37,6 +37,23 @@ Also see [[Extension page|Extension]].
         Return True if the attribute is set correctly.
     
 
+## get_config
+
+    get the current configuration value.
+
+    Parameters
+    ----------
+    key1: str
+        Main key name. Selected one from "config", "colors" and type names.
+    key2: str
+        configuration key name.
+
+    Returns
+    -------
+    Any
+        Return specified configuration value. If it is not set, return None.
+    
+
 ## cprint
 
     print message in color.
@@ -109,6 +126,19 @@ Also see [[Extension page|Extension]].
     None
     
 
+## show_opts
+
+    show the current configuration options.
+
+    Parameters
+    ----------
+    None
+
+    Returns
+    -------
+    None
+    
+
 ## interactive_view
 
     provide the interactive UI to show the contents.
@@ -153,19 +183,6 @@ Also see [[Extension page|Extension]].
         Return True if the command succeeded, otherwise False.
     
 
-## show_opts
-
-    show the current configuration options.
-
-    Parameters
-    ----------
-    None
-
-    Returns
-    -------
-    None
-    
-
 ## get_image_viewer
 
     get the image viewer following the arguments from the command line and
@@ -173,12 +190,12 @@ Also see [[Extension page|Extension]].
 
     Parameters
     ----------
-    args: ArgumentParser
+    args: Args
         The arguments given by the command line.
 
     Returns
     -------
-    str
+    Optional[str]
         the name of image viewer.
     
 
@@ -205,7 +222,7 @@ Also see [[Extension page|Extension]].
     ----------
     img_file: str
         image file.
-    args: ArgumentParser
+    args: Args
         The arguments given by the command line.
 
     Returns
@@ -225,7 +242,7 @@ Also see [[Extension page|Extension]].
         (h, w, 3) or (h, w, 4).
     name: str
         The name of the image.
-    args: ArgumentParser
+    args: Args
         The arguments given by the command line.
 
     Returns
@@ -236,7 +253,7 @@ Also see [[Extension page|Extension]].
 
 ## help_template
 
-    provide a template for help messages.
+    offer a template for help messages.
 
     Parameters
     ----------

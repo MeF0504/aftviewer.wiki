@@ -17,14 +17,27 @@ Default values: [default.json](https://github.com/MeF0504/pyviewer/blob/main/pyv
 # parameters
 
 This json file should contain one dictionary.
-The available keys are following.
+The keys of this dictionary are "additional_types", "config", "colors",
+and names of file type.  
+The details are following.
 
-### "type"
+## "additional_types"
 **type: dictionary**  
 A dictionary to define the additional supporting types and their extension of files.
 A module name of an additional type is the key name of the dictionary, and the value is the string of extensions with separated by space.
 e.g. "png_sample": "png jpeg jpg".  
 Note that you need to put the additional module in the `pyviewerlib` directory.
+See the [[Extension page|Extension]] for detail.
+
+## "config"
+**type: dictionary**  
+This key define basic configuration values.
+The items that can be set are as follows.
+
+### "add_args"
+**type: list of string/null**  
+A module names to append additional command-line arguments.
+Note that you need to put this module in the `pyviewerlib` directory.
 See the [[Extension page|Extension]] for detail.
 
 ### "image_viewer"
@@ -58,97 +71,112 @@ Note that the file path does not necessarily match the file path given in the co
 In some types, an image file is extracted in a temporary directory.
 
 ### "system_cmd"
-**type: dictionary**  
-A setting to control the behavior when opening a file in interactive_cui mode.
-In interactive_cui mode, you can open a file with the system (shell) command through the [subprocess.run()](https://docs.python.org//3/library/subprocess.html#subprocess.run) function by shift+↓ key.
-This setting can specify the command and arguments of that.
-- "cmd"  
-    **type: string/null**  
+**type: string/null**  
 A command called when opening a file with a system command.
+In interactive_cui mode, you can open a file with the system (shell) command through the [subprocess.run()](https://docs.python.org//3/library/subprocess.html#subprocess.run) function by shift+↓ key.
 If set to null, "start", "open" or "xdg-open" is set in Windows OS, macOS, and Linux OS respectively.
-- "args"  
-    **type: list of string**  
+
+### "system_cmd_args"
+**type: list of string**  
+A setting to control the behavior when opening a file in interactive_cui mode.
+This setting can specify the command and arguments of that.
 Arguments used when opening a file with system command in interactive_cui mode.
 "%c" and "%s" are replaced like "iv_exec_cmd" case.
 
-### "pickle_encoding"
-**type: string**  
-The encoding used to load the pickle file.
-If you mainly use pickle files made by Python2 script, please set "latin1".
-This option is overwritten by the '--encoding' command-line option.
-
-### "add_args"
-**type: string/null**  
-A module name to append additional command-line arguments.
-Note that you need to put this module in the `pyviewerlib` directory.
-See the [[Extension page|Extension]] for detail.
-
-### "numpy_format"
+## "colors"
 **type: dictionary**  
-A dictionary to specify the NumPy print format.
-This dictionary is passed through to the numpy.set_printoptions() directly as a keyword argument.
-Please see the [NumPy document](https://numpy.org/doc/stable/reference/generated/numpy.set_printoptions.html) for available options.
-
-### "color_config"
-**type: dictionary**  
-An option to set colors used in PyViewer (excepting interactive_cui mode).
+This key define define color settings for basic functions.
 Each color type takes two values; the first one is the foreground color and the second one is the background color.
 You can use these colors;  
 {'k': Black, 'r': Red, 'g': green, 'y', Yellow,
 'b': blue, 'c': Cyan, 'm': Magenta, 'w': White,
 0-255: terminal 256 colors (if supported)}  
-Configurable color types are the following.
-- "error"  
-    **type: [int/character/null, int/character/null]**  
+The items that can be set are as follows.
+
+### "msg_error"
+**type: [int/character/null, int/character/null]**  
 Color of error messages.
-- "update_message"  
-    **type: [int/character/null, int/character/null]**  
+
+### "msg_update"
+**type: [int/character/null, int/character/null]**  
 color of messages shown when `pyviewer update` is executed.
-- "interactive_path"  
-    **type: [int/character/null, int/character/null]**  
-color of "current path:" text in the interactive mode.
-- "interactive_contents"  
-    **type: [int/character/null, int/character/null]**  
-color of "contents in this dict:" text in the interactive mode.
-- "interactive_output"  
-    **type: [int/character/null, int/character/null]**  
-color of "output::" text in the interactive mode.
-- "key_name"  
-    **type: [int/character/null, int/character/null]**  
+
+### "msg_key_name"
+**type: [int/character/null, int/character/null]**  
 color used to show key names.
-- "jupyter_input"  
-    **type: [int/character/null, int/character/null]**  
+
+### "interactive_path"
+**type: [int/character/null, int/character/null]**  
+color of "current path:" text in the interactive mode.
+
+### "interactive_contents"
+**type: [int/character/null, int/character/null]**  
+color of "contents in this dict:" text in the interactive mode.
+
+### "interactive_output"
+**type: [int/character/null, int/character/null]**  
+color of "output::" text in the interactive mode.
+
+### "cui_top"
+**type: [int/character/null, int/character/null]**  
+Color of the top window of the CUI mode.
+
+### "cui_left"
+**type: [int/character/null, int/character/null]**  
+Color of the left side bar of the CUI mode.
+
+### "cui_error"
+**type: [int/character/null, int/character/null]**  
+Color of error messages of the CUI mode.
+
+### "cui_file_info"
+**type: [int/character/null, int/character/null]**  
+Color of file information (line number etc.) of the CUI mode.
+
+### "cui_dir_index"
+**type: [int/character/null, int/character/null]**  
+Color of index number of directories in side bar of the CUI mode.
+
+### "cui_file_index"
+**type: [int/character/null, int/character/null]**  
+Color of index number of files in side bar of the CUI mode.
+
+## file-type specified options
+file-type specified options are also configurable.
+By default, "pickle", "numpy", "jupyter", and "hdf5" are set.
+
+## "pickle"
+
+### "encoding"
+**type: string**  
+The encoding used to load the pickle file.
+If you mainly use pickle files made by Python2 script, please set "latin1".
+This option is overwritten by the '--encoding' command-line option.
+
+## "numpy"
+
+### "print_option"
+**type: dictionary**  
+A dictionary to specify the NumPy print format.
+This dictionary is passed through to the numpy.set_printoptions() directly as a keyword argument.
+Please see the [NumPy document](https://numpy.org/doc/stable/reference/generated/numpy.set_printoptions.html) for available options.
+
+## "jupyter"
+
+### "input_color"
+**type: [int/character/null, int/character/null]**  
 color to highlight input index in jupyter file.
-- "jupyter_output"  
-    **type: [int/character/null, int/character/null]**  
+
+### "output_color"
+**type: [int/character/null, int/character/null]**  
 color to highlight output index in jupyter file.
-- "jupyter_type"  
+
+### "type_color"
     **type: [int/character/null, int/character/null]**  
 color to highlight cell type in jupyter file.
-- "hdf5_type"  
+
+## "hdf5"
+
+### "type_color"
     **type: [int/character/null, int/character/null]**  
 color to highlight attributes of data in hdf5 file.
-
-### "cui_color_config"
-**type: dictionary**  
-An option to set colors in interactive_cui mode.
-Each color type takes two values, which is the same as the "color_config" option.
-Configurable color types are following.
-- "top"  
-    **type: [int/character/null, int/character/null]**  
-Color of the top window.
-- "left"  
-    **type: [int/character/null, int/character/null]**  
-Color of the left side bar.
-- "error"  
-    **type: [int/character/null, int/character/null]**  
-Color of error messages.
-- "file_info"  
-    **type: [int/character/null, int/character/null]**  
-Color of file information (line number etc.)
-- "dir_index"  
-    **type: [int/character/null, int/character/null]**  
-Color of index number of directories in side bar.
-- "file_index"  
-    **type: [int/character/null, int/character/null]**  
-Color of index number of files in side bar.

@@ -122,15 +122,15 @@ and the "file" means otherwise.
 
 # 2. Add a setting
 
-To recognize the new lib-file as the library of the new file type, you need to add the "type" configuration in the `setting.json` file.
+To recognize the new lib-file as the library of the new file type, you need to add the "additional_types" configuration in the `setting.json` file.
 See [[Customization page|customization]] for the location of the `setting.json` file.
 
-The "type" setting is a dictionary;
+The "additional_types" setting is a dictionary;
 the key is the name of the lib-file without extension, and the value is the extension of the supporting file type with separated by space.
 If the lib-file "png_sample.py" is to show an image file, you should set
 ```json
 {
-    "type": {
+    "additional_types": {
         "png_sample": "png jpeg jpg"
     }
 }
