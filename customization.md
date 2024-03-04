@@ -34,12 +34,6 @@ See the [[Extension page|Extension]] for detail.
 This key define basic configuration values.
 The items that can be set are as follows.
 
-### "add_args"
-**type: list of string/null**  
-A module names to append additional command-line arguments.
-Note that you need to put this module in the `pyviewerlib` directory.
-See the [[Extension page|Extension]] for detail.
-
 ### "image_viewer"
 **type: string/null**  
 The name of the method to show images.

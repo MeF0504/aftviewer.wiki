@@ -10,7 +10,7 @@ The details are in the following.
 
 # 1. Create a new lib-file
 This file is a module dynamically loaded when the file type is specified.  
-This file should include a `main` function.
+This file should include a `main` function and `add_args`.
 You also need to create a `show_help` function to display the file type specific help message.
 
 ## main function
@@ -23,9 +23,10 @@ See [[API reference page|API-reference]] for available functions.
 **Parameters**
 - path: pathlib.Path
     The path to the target file.
-- args: argparse.ArgumentParser
+- args: argparse.Namespace
     The arguments given by the command line.
-    Please see the (args)[#args] section for attributes.
+    Attributes of this variable depends on the file type.
+    (args)[#args] section shows the all attributes set in the default file types.
 
 **Return**
 - None
@@ -41,6 +42,8 @@ See [[API reference page|API-reference]] for available functions.
     This is the same as "image_viewer" in [[customization page|customization]].
 - encoding: str  
     The result of `--encoding` command option.
+- output: str
+    The output file.
 - ask_password: bool  
     The result of `--ask_password` command option.
 - verbose: bool  
@@ -58,6 +61,22 @@ See [[API reference page|API-reference]] for available functions.
     This becomes True if `debug` key is set to true in the setting.json file.
 
 Note that `verbose`, `key`, `interactive`, and `interactive_cui` options are exclusive.
+
+## add_args function
+
+This function defines the optional arguments used in this file type.
+Note that available attributes of `args` passed in the main function
+should be specified in this function except `file`, `type`, and `debug`.  
+To add default attributes, `add_args_*` functions are provided.
+See [[API reference page|API-reference]] for details.
+
+**Parameters**
+- parser: argparse.ArgumentParser  
+    The parser which optional arguments will be added.
+
+**Return**
+- None
+
 
 ## show_help function
 

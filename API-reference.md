@@ -44,7 +44,7 @@ Also see [[Extension page|Extension]].
     Parameters
     ----------
     key1: str
-        Main key name. Selected one from "config", "colors" and type names.
+        Main key name. Selected one from "config", "colors", and type names.
     key2: str
         configuration key name.
 
@@ -262,28 +262,134 @@ Also see [[Extension page|Extension]].
         supported by the `pyviewer` command.
     description: str
         the description of the file type.
-    sup_iv: bool
-        set True if this file type supports --image_viewer option.
-    sup_encoding: bool
-        set True if this file type supports --encoding option.
-    sup_password: bool
-        set True if this file type supports --ask_password option.
-    sup_v: bool
-        set True if this file type supports --verbose option.
-    sup_k: bool
-        set True if this file type supports --key option.
-    sup_i: bool
-        set True if this file type supports --interactive option.
-    sup_c: bool
-        set True if this file type supports --interactive_cui option.
-    add_args: Optional[str]
-        The name of the file adding optional arguments.
-        Please see the wiki for more details.
+    add_args: Callable
+        A function to add optional arguments.
+        This function takes one variable which type is ArgumentParser.
 
     Returns
     -------
     str
         the help message.
+    
+
+## add_args_imageviewer
+
+    add optional argument --image_viewer.
+
+    Parameters
+    ----------
+    parser: ArgumentParser
+        ArgumentParser which optional arguments will be added.
+
+    Returns
+    -------
+    None
+    
+
+## add_args_encoding
+
+    add optional argument --encoding.
+
+    Parameters
+    ----------
+    parser: ArgumentParser
+        ArgumentParser which optional arguments will be added.
+
+    Returns
+    -------
+    None
+    
+
+## add_args_output
+
+    add optional argument --output.
+
+    Parameters
+    ----------
+    parser: ArgumentParser
+        ArgumentParser which optional arguments will be added.
+
+    Returns
+    -------
+    None
+    
+
+## add_args_verbose
+
+    add optional argument --verbose.
+
+    Parameters
+    ----------
+    parser: ArgumentParser
+        ArgumentParser which optional arguments will be added.
+
+    Returns
+    -------
+    None
+    
+
+## add_args_key
+
+    add optional argument --key.
+
+    Parameters
+    ----------
+    parser: ArgumentParser
+        ArgumentParser which optional arguments will be added.
+
+    Returns
+    -------
+    None
+    
+
+## add_args_interactive
+
+    add optional argument --interactive.
+
+    Parameters
+    ----------
+    parser: ArgumentParser
+        ArgumentParser which optional arguments will be added.
+
+    Returns
+    -------
+    None
+    
+
+## add_args_cui
+
+    add optional argument --interactive_cui.
+
+    Parameters
+    ----------
+    parser: ArgumentParser
+        ArgumentParser which optional arguments will be added.
+
+    Returns
+    -------
+    None
+    
+
+## add_args_specification
+
+    add optional arguments that are used to specify items.
+
+    Parameters
+    ----------
+    parser: ArgumentParser
+        ArgumentParser which optional arguments will be added.
+    verbose: bool
+        add optional argument --verbose
+    key: bool
+        add optional argument --key
+    interactive: bool
+        add optional argument --interactive
+    cui: bool
+        add optional argument --interactive_cui
+
+    Returns
+    -------
+    None
     
 
 ## interactive_cui
