@@ -12,7 +12,7 @@ Otherwise the path is
 `~/.config/pyviewer/setting.json`.
 
 Sample: [sample.json](https://github.com/MeF0504/pyviewer/blob/main/samples/sample.json)  
-Default values: [default.json](https://github.com/MeF0504/pyviewer/blob/main/pyviewerlib/core/default.json)
+Default values: [default.json](https://github.com/MeF0504/pyviewer/blob/main/lib/viewers/core/default.json)
 
 # parameters
 
@@ -26,7 +26,7 @@ The details are following.
 A dictionary to define the additional supporting types and their extension of files.
 A module name of an additional type is the key name of the dictionary, and the value is the string of extensions with separated by space.
 e.g. "png_sample": "png jpeg jpg".  
-Note that you need to put the additional module in the `pyviewerlib` directory.
+Note that you need to put the additional module in the `lib/viewers` directory.
 See the [[Extension page|Extension]] for detail.
 
 ## "config"

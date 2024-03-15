@@ -3,7 +3,7 @@
 You can append a new supporting file type of PyViewer on your own.
 
 To Do that,
-1. Create a new lib-file in `pyviewerlib` directory.
+1. Create a new lib-file in `lib/viewers` directory.
 1. Add a proper setting in the `setting.json` file.
 
 The details are in the following.
@@ -85,7 +85,7 @@ This function defines how to show the item in the file.
         This is the same as the first argument of the [curses.wrapper()](https://docs.python.org/3/library/curses.html#curses.wrapper) function.
 
 **Return**
-- pyviewerlib.ReturnMessage  
+- ReturnMessage  
     This is a class of returned a message.
     This class has two attributes: `message (str)` and `error (bool)`.  
     `ReturnMessage.message` is the message shown in the terminal when the item is selected.
