@@ -26,47 +26,17 @@ See [[API reference page|API-reference]] for available functions.
 - args: argparse.Namespace
     The arguments given by the command line.
     Attributes of this variable depends on the file type.
-    (args)[#args] section shows the all attributes set in the default file types.
+    See the following [add_args function](#add_args-function) section for
+    more information and [[args|API-reference#Args]] for default-used arguments.
 
 **Return**
 - None
-
-### args
-
-- file: str  
-    The file path to be opened by PyViewer.
-- type: str  
-    The file type.
-- image_viewer: str  
-    The name of the method to show images.
-    This is the same as "image_viewer" in [[customization page|customization]].
-- encoding: str  
-    The result of `--encoding` command option.
-- output: str
-    The output file.
-- ask_password: bool  
-    The result of `--ask_password` command option.
-- verbose: bool  
-    The result of `-v`/`--verbose` command option.
-- key: List[str]  
-    The result of `-k`/`--key` command option.
-    Note that this parameter is the list of keys.
-    If an empty list is set, I recommend showing possible all key names.
-- interactive: bool  
-    The result of `-i`/`--interactive` command option.
-- cui: bool  
-    The result of `-c`/`--interactive_cui` command option.
-- debug: bool  
-    The flag of debug mode.
-    This becomes True if `debug` key is set to true in the setting.json file.
-
-Note that `verbose`, `key`, `interactive`, and `interactive_cui` options are exclusive.
 
 ## add_args function
 
 This function defines the optional arguments used in this file type.
 Note that available attributes of `args` passed in the main function
-should be specified in this function except `file`, `type`, and `debug`.  
+should be specified in this function except `file` and `type`.  
 To add default attributes, `add_args_*` functions are provided.
 See [[API reference page|API-reference]] for details.
 

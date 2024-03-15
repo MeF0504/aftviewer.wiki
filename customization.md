@@ -166,11 +166,11 @@ color to highlight input index in jupyter file.
 color to highlight output index in jupyter file.
 
 ### "type_color"
-    **type: [int/character/null, int/character/null]**  
+**type: [int/character/null, int/character/null]**  
 color to highlight cell type in jupyter file.
 
 ## "hdf5"
 
 ### "type_color"
-    **type: [int/character/null, int/character/null]**  
+**type: [int/character/null, int/character/null]**  
 color to highlight attributes of data in hdf5 file.
