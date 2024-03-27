@@ -24,7 +24,7 @@ Also see [[Extension page|Extension]].
         log name used in logger.
     
 
-# Classes
+# Types
 ## Args
 
     wrapper of argument parser. The following attributes are examples
@@ -313,7 +313,7 @@ Also see [[Extension page|Extension]].
         supported by the `pyviewer` command.
     description: str
         the description of the file type.
-    add_args: Callable
+    add_args: Callable or None
         A function to add optional arguments.
         This function takes one variable which type is ArgumentParser.
 
