@@ -177,19 +177,6 @@ Also see [[Extension page|Extension]].
     None
     
 
-## show_opts
-
-    show the current configuration options.
-
-    Parameters
-    ----------
-    None
-
-    Returns
-    -------
-    None
-    
-
 ## interactive_view
 
     provide the interactive UI to show the contents.

@@ -11,8 +11,8 @@ If PyViewer find `$XDG_CONFIG_HOME` variable, the path is
 Otherwise the path is
 `~/.config/pyviewer/setting.json`.
 
-Sample: [sample.json](https://github.com/MeF0504/pyviewer/blob/main/samples/sample.json)  
-Default values: [default.json](https://github.com/MeF0504/pyviewer/blob/main/lib/viewers/core/default.json)
+Sample: [sample.json](https://github.com/MeF0504/pyviewer/blob/main/samples/setting_sample.json)  
+Default values: [default.json](https://github.com/MeF0504/pyviewer/blob/main/pyviewer/core/default.json)
 
 # parameters
 

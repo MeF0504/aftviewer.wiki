@@ -3,7 +3,7 @@
 You can append a new supporting file type of PyViewer on your own.
 
 To Do that,
-1. Create a new lib-file in `lib/viewers` directory.
+1. Create a new lib-file in `~/.config/pyviewer/additional_types` directory.
 1. Add a proper setting in the `setting.json` file.
 
 The details are in the following.
@@ -21,9 +21,9 @@ but you can use some functions that are used in the default libraries.
 See [[API reference page|API-reference]] for available functions.
 
 **Parameters**
-- path: pathlib.Path
+- path: pathlib.Path  
     The path to the target file.
-- args: argparse.Namespace
+- args: argparse.Namespace  
     The arguments given by the command line.
     Attributes of this variable depends on the file type.
     See the following [add_args function](#add_args-function) section for
@@ -120,7 +120,7 @@ If the lib-file "png_sample.py" is to show an image file, you should set
 ```json
 {
     "additional_types": {
-        "png_sample": "png jpeg jpg"
+        "show_image": "png jpeg jpg"
     }
 }
 ```

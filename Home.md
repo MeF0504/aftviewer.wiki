@@ -23,9 +23,10 @@ options:
                         specify the file type. "pyviewer help -t TYPE" will
                         show the detailed help.
 
-To see the detailed help of each type, type 'pyviewer help -t TYPE'. PyViewer
-has other some subcommands, 'pyviewer update' updates this command, 'pyviewer
-config_list' shows the current optional configuration.
+To see the detailed help of each type, type 'pyviewer help -t TYPE'. PyViewer has other
+subcommands, 'pyviewer config_list' shows the current optional configuration, 'pyviewer
+shell_completion --bash >> ~/.bashrc' or 'pyviewer shell_completion --zsh >> ~/.zshrc'
+set the completion script for bash/zsh.
 ```
 
 
@@ -47,17 +48,19 @@ To show images, some imaging-related libraries (e.g. [PIL (Pillow)](https://pill
 
 # Installation
 
-I have a one-line installer.
+`pip` command is available.
+
 ```bash
-curl https://raw.githubusercontent.com/MeF0504/pyviewer/main/installer.py | python
+python -m pip install git+https://github.com/MeF0504/pyviewer
 ```
 or in Windows OS,
 ```bash
-curl.exe https://raw.githubusercontent.com/MeF0504/pyviewer/main/installer.py | python
-```
-By default, this script installs the PyViewer repository in `~/.config/pyviewer/src`.
-If you want to specify the install path, please do
-```bash
-python -c "$(curl https://raw.githubusercontent.com/MeF0504/pyviewer/main/installer.py)" path/to/install
+py -m pip install git+https://github.com/MeF0504/pyviewer
 ```
 
+If you want to install all modules used in PyViewer,
+```bash
+python -m pip install "pyviewer[all] @ git+https://github.com/MeF0504/pyviewer"
+# or
+py -m pip install "pyviewer[all] @ git+https://github.com/MeF0504/pyviewer"
+```
