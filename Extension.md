@@ -1,9 +1,9 @@
 
 # Introduction
-You can append a new supporting file type of PyViewer on your own.
+You can append a new supporting file type of AFTViewer on your own.
 
 To Do that,
-1. Create a new lib-file in `~/.config/pyviewer/additional_types` directory.
+1. Create a new lib-file in `~/.config/aftviewer/additional_types` directory.
 1. Add a proper setting in the `setting.json` file.
 
 The details are in the following.
@@ -81,7 +81,7 @@ This function defines how to show the item in the file.
     - "system": Bool  
         True if this function is called from `interactive_cui` mode with the system-open key.
     - "stdscr": curses window  
-        The main curses window of PyViewer interactive CUI mode.
+        The main curses window of AFTViewer interactive CUI mode.
         This is the same as the first argument of the [curses.wrapper()](https://docs.python.org/3/library/curses.html#curses.wrapper) function.
 
 **Return**

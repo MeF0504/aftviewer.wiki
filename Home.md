@@ -1,19 +1,19 @@
-**Welcome to the PyViewer wiki!**
+**Welcome to the AFTViewer wiki!**
 
 # Introduction
 
-This is a CUI/TUI tool to view any kind of packaged, archived, or binary files made by Python.
+Any File Type Viewer (AFTViewer) is a CUI/TUI tool to view any kind of packaged, archived, or binary files made by Python.
 
 # Usage
 
 ```bash
-usage: pyviewer [-h] [--version]
-                [-t {hdf5,pickle,numpy,np_pickle,tar,zip,sqlite3,raw_image,jupyter,xpm}]
-                file
+usage: aftviewer [-h] [--version]
+                 [-t {hdf5,pickle,numpy,np_pickle,tar,zip,sqlite3,raw_image,jupyter,xpm}]
+                 file
 
 show the constitution of a file. Supported file types ... hdf5, pickle, numpy,
 np_pickle, tar, zip, sqlite3, raw_image, jupyter, xpm. To see the detailed
-help of each type, type 'pyviewer help -t TYPE'.
+help of each type, type 'aftviewer help -t TYPE'.
 
 positional arguments:
   file                  input file
@@ -22,14 +22,14 @@ options:
   -h, --help            show this help message and exit
   --version, -V         show program's version number and exit
   -t {hdf5,pickle,numpy,np_pickle,tar,zip,sqlite3,raw_image,jupyter,xpm}, --type {hdf5,pickle,numpy,np_pickle,tar,zip,sqlite3,raw_image,jupyter,xpm}
-                        specify the file type. "pyviewer help -t TYPE" will
+                        specify the file type. "aftviewer help -t TYPE" will
                         show the detailed help.
 
-PyViewer has some subcommands, 'pyviewer help -t TYPE' shows detailed help,
-'pyviewer update' run the update command of PyViewer, 'pyviewer config_list'
-shows the current optional configuration, 'pyviewer shell_completion --bash >>
-~/.bashrc' or 'pyviewer shell_completion --zsh >> ~/.zshrc' set the completion
-script for bash/zsh.
+aftviewer has some subcommands, 'aftviewer help -t TYPE' shows detailed help,
+'aftviewer update' run the update command of AFTViewer, 'aftviewer
+config_list' shows the current optional configuration, 'aftviewer
+shell_completion --bash >> ~/.bashrc' or 'aftviewer shell_completion --zsh >>
+~/.zshrc' set the completion script for bash/zsh.
 ```
 
 
@@ -54,16 +54,16 @@ To show images, some imaging-related libraries (e.g. [PIL (Pillow)](https://pill
 `pip` command is available.
 
 ```bash
-python -m pip install git+https://github.com/MeF0504/pyviewer
+python -m pip install git+https://github.com/MeF0504/aftviewer
 ```
 or in Windows OS,
 ```bash
-py -m pip install git+https://github.com/MeF0504/pyviewer
+py -m pip install git+https://github.com/MeF0504/aftviewer
 ```
 
-If you want to install all modules used in PyViewer,
+If you want to install all modules used in AFTViewer,
 ```bash
-python -m pip install "pyviewer[all] @ git+https://github.com/MeF0504/pyviewer"
+python -m pip install "aftviewer[all] @ git+https://github.com/MeF0504/aftviewer"
 # or
-py -m pip install "pyviewer[all] @ git+https://github.com/MeF0504/pyviewer"
+py -m pip install "aftviewer[all] @ git+https://github.com/MeF0504/aftviewer"
 ```

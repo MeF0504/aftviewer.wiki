@@ -1,18 +1,18 @@
 
 # Introduction
 
-This page explain how to customize the PyViewer command.
+This page explain how to customize the AFTViewer command.
 
 ## setting.json
 
 You can change some default values by creating `setting.json` file.
-If PyViewer find `$XDG_CONFIG_HOME` variable, the path is
-`$XDG_CONFIG_HOME/pyviewer/setting.json`.
+If AFTViewer find `$XDG_CONFIG_HOME` variable, the path is
+`$XDG_CONFIG_HOME/aftviewer/setting.json`.
 Otherwise the path is
-`~/.config/pyviewer/setting.json`.
+`~/.config/aftviewer/setting.json`.
 
-Sample: [sample.json](https://github.com/MeF0504/pyviewer/blob/main/samples/setting_sample.json)  
-Default values: [default.json](https://github.com/MeF0504/pyviewer/blob/main/pyviewer/core/default.json)
+Sample: [sample.json](https://github.com/MeF0504/aftviewer/blob/main/samples/setting_sample.json)  
+Default values: [default.json](https://github.com/MeF0504/aftviewer/blob/main/aftviewer/core/default.json)
 
 # parameters
 
@@ -93,7 +93,7 @@ Color of error messages.
 
 ### "msg_update"
 **type: [int/character/null, int/character/null]**  
-color of messages shown when `pyviewer update` is executed.
+color of messages shown when `aftviewer update` is executed.
 
 ### "msg_key_name"
 **type: [int/character/null, int/character/null]**  
