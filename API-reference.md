@@ -225,22 +225,6 @@ Also see [[Extension page|Extension]].
         Return True if the command succeeded, otherwise False.
     
 
-## get_image_viewer
-
-    get the image viewer following the arguments from the command line and
-    configuration options.
-
-    Parameters
-    ----------
-    args: Args
-        The arguments given by the command line.
-
-    Returns
-    -------
-    Optional[str]
-        the name of image viewer.
-    
-
 ## is_image
 
     judge whether the file of a given path is an image file.
@@ -269,8 +253,10 @@ Also see [[Extension page|Extension]].
 
     Returns
     -------
-    bool
-        Return True if the file opened successfully, otherwise False.
+    True, False, or None
+        Return True if the file opened successfully and
+        False if opening file failed.
+        If a module to open the image is not found, return None.
     
 
 ## show_image_ndarray
@@ -290,7 +276,9 @@ Also see [[Extension page|Extension]].
     Returns
     -------
     bool
-        Return True if the image is shown successfully, otherwise False.
+        Return True if the file opened successfully and
+        False if opening file failed.
+        If a module to open the image is not found, return None.
     
 
 ## help_template
