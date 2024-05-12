@@ -77,6 +77,13 @@ This setting can specify the command and arguments of that.
 Arguments used when opening a file with system command in interactive_cui mode.
 "%c" and "%s" are replaced like "iv_exec_cmd" case.
 
+### "pp_kwargs"
+**type: dictionary**  
+A dictionary passed to the `pprint.pprint()` or `pprint.pformat()` functions
+as a keyword arguments.
+Please see [Python document](https://docs.python.org/3/library/pprint.html#pprint.PrettyPrinter) for available options.
+
+
 ## "colors"
 **type: dictionary**  
 This key define define color settings for basic functions.
@@ -148,7 +155,7 @@ This option is overwritten by the '--encoding' command-line option.
 ### "print_option"
 **type: dictionary**  
 A dictionary to specify the NumPy print format.
-This dictionary is passed through to the numpy.set_printoptions() directly as a keyword argument.
+This dictionary is passed through to the `numpy.set_printoptions()` directly as a keyword argument.
 Please see the [NumPy document](https://numpy.org/doc/stable/reference/generated/numpy.set_printoptions.html) for available options.
 
 ## "jupyter"
