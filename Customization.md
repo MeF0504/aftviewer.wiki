@@ -177,3 +177,23 @@ color to highlight cell type in jupyter file.
 ### "type_color"
 **type: [int/character/null, int/character/null]**  
 color to highlight attributes of data in hdf5 file.
+
+## "stl"
+
+### "viewer"
+**type: matplotlib or plotly**  
+module to display STL file.
+Currently "matplotlib" or "plotly" is supported.
+
+### "facecolors"
+**type: null/string**  
+face color of the displayed model.
+Since this parameter is used in both Matplotlib and Plotly, available values are limited.
+null, full-color code (#xxxxxx), or color name (black, white, red, green, blue,
+cyan, magenta, or yellow) is available.
+
+### "edgecolors"
+**type: null/string**  
+edge color of the displayed model.
+This is only used in Matplotlib.
+The available value is the same as "facecolors".
