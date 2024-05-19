@@ -86,12 +86,13 @@ Please see [Python document](https://docs.python.org/3/library/pprint.html#pprin
 
 ## "colors"
 **type: dictionary**  
-This key define define color settings for basic functions.
+This key defines color settings for basic functions.
 Each color type takes two values; the first one is the foreground color and the second one is the background color.
 You can use these colors;  
-{'k': Black, 'r': Red, 'g': green, 'y', Yellow,
-'b': blue, 'c': Cyan, 'm': Magenta, 'w': White,
-0-255: terminal 256 colors (if supported)}  
+'k' (Black), 'r' (Red), 'g' (Green), 'y' (Yellow),
+'b' (Blue), 'c' (Cyan), 'm' (Magenta), 'w' (White),
+0-255 (terminal 256 colors if supported),
+or None (not set)  
 The items that can be set are as follows.
 
 ### "msg_error"
@@ -113,6 +114,10 @@ color of "contents in this dict:" text in the interactive mode.
 ### "interactive_output"
 **type: [int/character/null, int/character/null]**  
 color of "output::" text in the interactive mode.
+
+### "cui_main"
+**type: [int/character/null, int/character/null]**  
+Color of the main window of the CUI mode.
 
 ### "cui_top"
 **type: [int/character/null, int/character/null]**  
