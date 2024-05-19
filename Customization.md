@@ -83,6 +83,10 @@ A dictionary passed to the `pprint.pprint()` or `pprint.pformat()` functions
 as a keyword arguments.
 Please see [Python document](https://docs.python.org/3/library/pprint.html#pprint.PrettyPrinter) for available options.
 
+### "cui_linenumber"
+**type: bool**  
+If true, show the line number in the main window of CUI mode.
+
 
 ## "colors"
 **type: dictionary**  
