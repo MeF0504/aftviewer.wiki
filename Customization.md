@@ -103,6 +103,10 @@ The items that can be set are as follows.
 **type: [int/character/null, int/character/null]**  
 Color of error messages.
 
+### "msg_warn"
+**type: [int/character/null, int/character/null]**  
+Color of warning messages.
+
 ### "msg_key_name"
 **type: [int/character/null, int/character/null]**  
 color used to show key names.

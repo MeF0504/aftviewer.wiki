@@ -105,6 +105,24 @@ Also see [[Extension page|Extension]].
         Return specified configuration value. If it is not set, return None.
     
 
+## get_col
+
+    get the color id of a given name.
+
+    Parameters
+    ----------
+    name: str
+        A name of the option. This name should be included in
+        "color_config" in configuration options.
+
+    Returns
+    -------
+    str, int, or None
+        foreground color id. If the name is incorrect, return None.
+    str, int, or None
+        foreground color id. If the name is incorrect, return None.
+    
+
 ## cprint
 
     print message in color.
@@ -115,12 +133,12 @@ Also see [[Extension page|Extension]].
         The message to be printed in color.
     str2: str
         The message to be printed after str1 without color.
-    fg: Union[str, int, None]
+    fg: str, int, or None
         The key of the foreground color. Possible values are
             'k': black, 'r': red, 'g': green, 'y': yellow,
             'b': blue, 'c': cyan, 'm': magenta, 'w': white,
             0-255: The color id corresponding to the 256 terminal colors.
-    bg: Union[str, int, None]
+    bg: str, int, or None
         The key of the background color. Possible values are the same as fg.
     **kwargs:
         Keyword arguments passed to the print function.
@@ -144,22 +162,32 @@ Also see [[Extension page|Extension]].
     None
     
 
-## get_col
+## print_error
 
-    get the color id of a given name.
+    print error message.
 
     Parameters
     ----------
-    name: str
-        A name of the option. This name should be included in
-        "color_config" in configuration options.
+    msg: string
+        error message.
 
     Returns
     -------
-    Union[str, int, None]
-        foreground color id. If the name is incorrect, return None.
-    Union[str, int, None]
-        foreground color id. If the name is incorrect, return None.
+    None
+    
+
+## print_warning
+
+    print warning message.
+
+    Parameters
+    ----------
+    msg: string
+        warning message.
+
+    Returns
+    -------
+    None
     
 
 ## set_numpy_format
