@@ -2,7 +2,7 @@
 
 # Introduction
 
-Any File Type Viewer (AFTViewer) is a CUI/TUI tool to view any kind of packaged, archived, or binary files made by Python.
+Any File Type Viewer (AFTViewer) is a CUI/TUI tool made by Python to view any kind of packaged, archived, or binary files.
 
 # Usage
 
