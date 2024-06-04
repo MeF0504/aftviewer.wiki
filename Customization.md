@@ -87,6 +87,9 @@ Please see [Python document](https://docs.python.org/3/library/pprint.html#pprin
 **type: bool**  
 If true, show the line number in the main window of CUI mode.
 
+### "cui_wrap"
+**type: bool**  
+If true, texts in the main window of CUI mode are wrapped to display.
 
 ## "colors"
 **type: dictionary**  
@@ -138,6 +141,10 @@ Color of the left side bar of the CUI mode.
 ### "cui_error"
 **type: [int/character/null, int/character/null]**  
 Color of error messages of the CUI mode.
+
+### "cui_search"
+**type: [int/character/null, int/character/null]**  
+Color to highlight found word in the CUI mode.
 
 ### "cui_file_info"
 **type: [int/character/null, int/character/null]**  
