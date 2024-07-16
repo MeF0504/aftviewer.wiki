@@ -192,6 +192,10 @@ color to highlight output index in jupyter file.
 **type: [int/character/null, int/character/null]**  
 color to highlight cell type in jupyter file.
 
+### "show_number"
+**type: bool**  
+If true, show `(current index)/(number of cells)` at the cell number line.
+
 ## "hdf5"
 
 ### "type_color"
@@ -218,9 +222,3 @@ edge color of the displayed model.
 This is only used in Matplotlib.
 The available value is the same as "facecolors".
 
-## "sqlite3"
-
-### "cui_wrap"
-**type: bool**  
-If true, texts in the main window of CUI mode are wrapped to display.
-This works the same as the `cui_wrap` in the `config`, but this option is useful to separate the wrap mode in the table display and other files.
