@@ -11,17 +11,15 @@ Also see [[Extension page|Extension]].
 
     Attributes:
     debug: bool
-        debug mode is enabled or not.
+        Debug mode is enabled or not.
     conf_dir: pathlib.Path
-        configuration directory.
+        Configuration directory.
         default: "$XDG_CONFIG_HOME/aftviewer" or "~/.config/aftviewer"
-    opts: dict
-        behavior options. This values are overridden by conf_dir/setting.json.
     types: dict
-        supported file types and its extensions.
+        Supported file types and its extensions.
         This dictionary is overridden by "additional_types" in opts.
     logname: str
-        log name used in logger.
+        Log name used in logger.
     
 
 # Types
@@ -94,10 +92,13 @@ Also see [[Extension page|Extension]].
 
     Parameters
     ----------
-    key1: str
-        Main key name. Selected one from "config", "colors", and type names.
-    key2: str
+    key: str
         configuration key name.
+    filetype: str or None
+        set file type name of the script calling this function
+        to return proper value.
+        if None, use the file type set from command arguments or
+        got from the file extension.
 
     Returns
     -------
@@ -112,8 +113,14 @@ Also see [[Extension page|Extension]].
     Parameters
     ----------
     name: str
-        A name of the option. This name should be included in
-        "color_config" in configuration options.
+        A name of the color. Please see wiki
+        (https://github.com/MeF0504/aftviewer/wiki/Customization#colors)
+        for details.
+    filetype: str or None
+        set file type name of the script calling this function
+        to return proper value.
+        if None, use the file type set from command arguments or
+        got from the file extension.
 
     Returns
     -------
@@ -190,21 +197,6 @@ Also see [[Extension page|Extension]].
     None
     
 
-## set_numpy_format
-
-    set NumPy format following the given configuration option.
-
-    Parameters
-    ----------
-    numpy: module
-        NumPy module. (This file is designed not to call anything other than
-        standard modules, so the NumPy module is used as an argument.)
-
-    Returns
-    -------
-    None
-    
-
 ## interactive_view
 
     provide the interactive UI to show the contents.
@@ -213,7 +205,7 @@ Also see [[Extension page|Extension]].
     ----------
     fname: str
         An opened file name.
-    get_contents: Callable[[PurePath], Tuple[List[str], List[str]]]
+    get_contents: Callable[[PurePath], tuple[List[str], List[str]]]
         A function to get lists of directories and files.
         The argument is the path to an item.
         The first return value is a list of directory names,
@@ -278,6 +270,10 @@ Also see [[Extension page|Extension]].
         image file.
     args: Args
         The arguments given by the command line.
+    wait: bool
+        If true, wait to press any key after opening the image file
+        by the command.
+        Default: True.
 
     Returns
     -------
@@ -300,6 +296,10 @@ Also see [[Extension page|Extension]].
         The name of the image.
     args: Args
         The arguments given by the command line.
+    wait: bool
+        If true, wait to press any key after opening the image file
+        by the command.
+        Default: True
 
     Returns
     -------
@@ -458,7 +458,7 @@ Also see [[Extension page|Extension]].
     ----------
     fname: str
         An opened file name.
-    get_contents: Callable[[PurePath], Tuple[List[str], List[str]]]
+    get_contents: Callable[[PurePath], tuple[list[str], list[str]]]
         A function to get lists of directories and files.
         The argument is the path to an item.
         The first return value is a list of directory names,

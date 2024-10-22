@@ -10,6 +10,7 @@ The details are in the following.
 
 # 1. Create a new lib-file
 This file is a module dynamically loaded when the file type is specified.  
+The name of this file should be the same as the file type.
 This file should include a `main` function and `add_args`.
 You also need to create a `show_help` function to display the file type specific help message.
 

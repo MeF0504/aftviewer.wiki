@@ -1,41 +1,46 @@
 
 # Introduction
 
-This page explain how to customize the AFTViewer command.
+This page explain how to customize the appearance/behavior of the AFTViewer command.
 
 ## setting.json
 
-You can change some default values by creating `setting.json` file.
-If AFTViewer find `$XDG_CONFIG_HOME` variable, the path is
-`$XDG_CONFIG_HOME/aftviewer/setting.json`.
-Otherwise the path is
-`~/.config/aftviewer/setting.json`.
+You can change some setting values by creating `setting.json` file in the configuration directory.
+If AFTViewer find `$XDG_CONFIG_HOME` variable, the configuration directory is
+`$XDG_CONFIG_HOME/aftviewer`.
+Otherwise the directory is `~/.config/aftviewer`.
 
 Sample: [sample.json](https://github.com/MeF0504/aftviewer/blob/main/samples/setting_sample.json)  
 Default values: [default.json](https://github.com/MeF0504/aftviewer/blob/main/aftviewer/core/default.json)
 
 # parameters
 
-This json file should contain one dictionary.
-The keys of this dictionary are "additional_types", "config", "colors",
-and names of file type.  
+This json file should be consist of one dictionary.
+The keys could be specified in this dictionary are "additional_types", "config", and "colors".  
 The details are following.
 
 ## "additional_types"
 **type: dictionary**  
-A dictionary to define the additional supporting types and their extension of files.
+A dictionary to define the additional supporting file types and their extension of files.
 A module name of an additional type is the key name of the dictionary, and the value is the string of extensions with separated by space.
-e.g. "png_sample": "png jpeg jpg".  
-Note that you need to put the additional module in the `lib/viewers` directory.
+e.g. `"png_sample": "png jpeg jpg"`.  
+Note that you need to put the script corresponding to this file type in the `additional_types` in the configuration directory.
 See the [[Extension page|Extension]] for detail.
 
 ## "config"
 **type: dictionary**  
-This key define basic configuration values.
-The items that can be set are as follows.
+This dictionary define default values of configuration parameters.
+Possible keys in this dictionary are "defaults" or file-type names.
+The "defaults" set the values used by multiple file types if the parameter is not set on each file type.
+Keys of file types set the values only used in this file type.
+In the case that the key is file type, values of both parameters in "defaults" and file-type-specific parameters are able to set.
+The parameters that can be set are as follows.
 
-### "image_viewer"
+### "defaults"
+
+- **"image_viewer"**  
 **type: string/null**  
+*default: null*  
 The name of the method to show images.
 The treatment of this option is the same as the command-line argument (-iv).
 If "PIL", "matplotlib", or "cv2" are set, use
@@ -47,15 +52,17 @@ The detailed behavior of this shell command can be set by the "iv_exec_cmd" opti
 If null is set, search the possible modules from "PIL", "matplotlib", and "cv2".
 If the image viewer is specified in both the json file and a command-line argument, the command-line argument is applied.
 
-### "image_viewer_cui"
+- **"image_viewer_cui"**  
 **type: string/null**  
+*default: null*  
 This is the same as "image_viewer", but used when opening a file with CUI mode.
 If both "image_viewer" and "image_viewer_cui" are set, the value of "image_viewer_cui" is used in CUI mode and that of "image_viewer" is used in other cases.
 If this option is not set and "image_viewer" is set, the value of "image_viewer" is used in CUI mode and other cases.
 This option is useful when a shell command is set in "image_viewer" since a shell command is not supported in CUI mode.
 
-### "iv_exec_cmd"
+- **"iv_exec_cmd"**  
 **type: list of string**  
+*default: ["%c", "%s"]*  
 Arguments used when the shell command is specified as the image viewer.
 Some special keywords are available; "%c" and "%s".
 "%c" is replaced by the command (image viewer).
@@ -64,161 +71,181 @@ These arguments are passed to the [subprocess.run()](https://docs.python.org//3/
 Note that the file path does not necessarily match the file path given in the command line.
 In some types, an image file is extracted in a temporary directory.
 
-### "system_cmd"
+- **"system_cmd"**  
 **type: string/null**  
+*default: null*  
 A command called when opening a file with a system command.
 In interactive_cui mode, you can open a file with the system (shell) command through the [subprocess.run()](https://docs.python.org//3/library/subprocess.html#subprocess.run) function by shift+↓ key.
 If set to null, "start", "open" or "xdg-open" is set in Windows OS, macOS, and Linux OS respectively.
 
-### "system_cmd_args"
+- **"system_cmd_args"**  
 **type: list of string**  
-A setting to control the behavior when opening a file in interactive_cui mode.
-This setting can specify the command and arguments of that.
+*default: ["%c", "%s"]*  
 Arguments used when opening a file with system command in interactive_cui mode.
-"%c" and "%s" are replaced like "iv_exec_cmd" case.
+"%c" and "%s" are replaced like "iv_exec_cmd" case,
+"%c" is replaced by "system_cmd" and "%s" is replaced by the file path to open.
 
-### "pp_kwargs"
+- **"pp_kwargs"**  
 **type: dictionary**  
-A dictionary passed to the `pprint.pprint()` or `pprint.pformat()` functions
-as a keyword arguments.
+*default: {"compact": true}*  
+A dictionary passed to the `pprint.pprint()` or `pprint.pformat()` functions as a keyword arguments.
 Please see [Python document](https://docs.python.org/3/library/pprint.html#pprint.PrettyPrinter) for available options.
 
-### "cui_linenumber"
-**type: bool**  
-If true, show the line number in the main window of CUI mode.
-
-### "cui_wrap"
-**type: bool**  
-If true, texts in the main window of CUI mode are wrapped to display.
-
-## "colors"
+- **"numpy_printoptions"**  
 **type: dictionary**  
-This key defines color settings for basic functions.
-Each color type takes two values; the first one is the foreground color and the second one is the background color.
-You can use these colors;  
-'k' (Black), 'r' (Red), 'g' (Green), 'y' (Yellow),
-'b' (Blue), 'c' (Cyan), 'm' (Magenta), 'w' (White),
-0-255 (terminal 256 colors if supported),
-or None (not set)  
-The items that can be set are as follows.
-
-### "msg_error"
-**type: [int/character/null, int/character/null]**  
-Color of error messages.
-
-### "msg_warn"
-**type: [int/character/null, int/character/null]**  
-Color of warning messages.
-
-### "msg_key_name"
-**type: [int/character/null, int/character/null]**  
-color used to show key names.
-
-### "interactive_path"
-**type: [int/character/null, int/character/null]**  
-color of "current path:" text in the interactive mode.
-
-### "interactive_contents"
-**type: [int/character/null, int/character/null]**  
-color of "contents in this dict:" text in the interactive mode.
-
-### "interactive_output"
-**type: [int/character/null, int/character/null]**  
-color of "output::" text in the interactive mode.
-
-### "cui_main"
-**type: [int/character/null, int/character/null]**  
-Color of the main window of the CUI mode.
-
-### "cui_top"
-**type: [int/character/null, int/character/null]**  
-Color of the top window of the CUI mode.
-
-### "cui_left"
-**type: [int/character/null, int/character/null]**  
-Color of the left side bar of the CUI mode.
-
-### "cui_error"
-**type: [int/character/null, int/character/null]**  
-Color of error messages of the CUI mode.
-
-### "cui_search"
-**type: [int/character/null, int/character/null]**  
-Color to highlight found word in the CUI mode.
-
-### "cui_file_info"
-**type: [int/character/null, int/character/null]**  
-Color of file information (line number etc.) of the CUI mode.
-
-### "cui_dir_index"
-**type: [int/character/null, int/character/null]**  
-Color of index number of directories in side bar of the CUI mode.
-
-### "cui_file_index"
-**type: [int/character/null, int/character/null]**  
-Color of index number of files in side bar of the CUI mode.
-
-## file-type specified options
-file-type specified options are also configurable.
-By default, "pickle", "numpy", "jupyter", and "hdf5" are set.
-
-## "pickle"
-
-### "encoding"
-**type: string**  
-The encoding used to load the pickle file.
-If you mainly use pickle files made by Python2 script, please set "latin1".
-This option is overwritten by the '--encoding' command-line option.
-
-## "numpy"
-
-### "print_option"
-**type: dictionary**  
+*default: {}*  
 A dictionary to specify the NumPy print format.
 This dictionary is passed through to the `numpy.set_printoptions()` directly as a keyword argument.
 Please see the [NumPy document](https://numpy.org/doc/stable/reference/generated/numpy.set_printoptions.html) for available options.
 
-## "jupyter"
-
-### "input_color"
-**type: [int/character/null, int/character/null]**  
-color to highlight input index in jupyter file.
-
-### "output_color"
-**type: [int/character/null, int/character/null]**  
-color to highlight output index in jupyter file.
-
-### "type_color"
-**type: [int/character/null, int/character/null]**  
-color to highlight cell type in jupyter file.
-
-### "show_number"
+- **"cui_linenumber"**  
 **type: bool**  
-If true, show `(current index)/(number of cells)` at the cell number line.
+*default: false*  
+If true, show the line number in the main window of CUI mode.
 
-## "hdf5"
+- **"cui_wrap"**  
+**type: bool**  
+*default: false*  
+If true, texts in the main window of CUI mode are wrapped to display.
 
-### "type_color"
-**type: [int/character/null, int/character/null]**  
-color to highlight attributes of data in hdf5 file.
+### "pickle"
 
-## "stl"
+- **"encoding"**  
+**type: string**  
+*default: "ASCII"*  
+The encoding used to load the pickle file.
+If you mainly use pickle files made by Python2 script, please set "latin1".
+This option is overwritten by the '--encoding' command-line option.
 
-### "viewer"
-**type: matplotlib or plotly**  
+### "np_pickle"
+
+- **"encoding"**  
+**type: string**  
+*default: "ASCII"*  
+The encoding used to load the Npz file.
+If you mainly use pickle files made by Python2 script, please set "latin1".
+This option is overwritten by the '--encoding' command-line option.
+
+### "jupyter"
+
+- **"show_number"**  
+**type: bool**  
+*default: false*  
+ If true, show `(current index)/(number of cells)` at the cell number line.
+
+### "stl"
+
+- **"viewer"**  
+**type: "matplotlib" or "plotly"**  
+*default: null*  
 module to display STL file.
 Currently "matplotlib" or "plotly" is supported.
 
-### "facecolors"
+- **"facecolors"**  
 **type: null/string**  
+*default: null*  
 face color of the displayed model.
 Since this parameter is used in both Matplotlib and Plotly, available values are limited.
 null, full-color code (#xxxxxx), or color name (black, white, red, green, blue,
 cyan, magenta, or yellow) is available.
 
-### "edgecolors"
+- **"edgecolors"**  
 **type: null/string**  
+*default: "black"*  
 edge color of the displayed model.
 This is only used in Matplotlib.
 The available value is the same as "facecolors".
+
+
+## "colors"
+**type: dictionary**  
+This dictionary defines color settings.
+Each color type takes two values; the first one is the foreground color and
+the second one is the background color.
+Available values are following:  
+'k' (Black), 'r' (Red), 'g' (Green), 'y' (Yellow),
+'b' (Blue), 'c' (Cyan), 'm' (Magenta), 'w' (White),
+0-255 (terminal 256 colors if supported),
+or None (not set)  
+Keys of this dictionary is same as "config" dictionary: "defaults" or file-type names.
+Parametes and values in each key also works as the same.
+The parameters that can be set are as follows.
+
+### defaults
+
+- **"msg_error"**  
+*default: ["r", null]*  
+Color of error messages.
+
+- **"msg_warn"**  
+*default: ["y", null]*  
+Color of warning messages.
+
+- **"msg_key_name"**  
+*default: ["k", "y"]*  
+color used to show key names.
+
+- **"interactive_path"**  
+*default: [null, "c"]*  
+color of "current path:" text in the interactive mode.
+
+- **"interactive_contents"**  
+*default: [null, "g"]*  
+color of "contents in this dict:" text in the interactive mode.
+
+- **"interactive_output"**  
+*default: [null, "r"]*  
+color of "output::" text in the interactive mode.
+
+- **"cui_main"**  
+*default: ["w", "k"]*  
+Color of the main window of the CUI mode.
+
+- **"cui_top"**  
+*default: ["w", "g"]*  
+Color of the top window of the CUI mode.
+
+- **"cui_left"**  
+*default: ["w", "b"]*  
+Color of the left side bar of the CUI mode.
+
+- **"cui_error"**  
+*default: ["r", "k"]*  
+Color of error messages of the CUI mode.
+
+- **"cui_search"**  
+*default: ["w", "m"]*  
+Color to highlight found word in the CUI mode.
+
+- **"cui_file_info"**  
+*default: ["y", "k"]*  
+Color of file information (line number etc.) of the CUI mode.
+
+- **"cui_dir_index"**  
+*default: ["g", "w"]*  
+Color of index number of directories in side bar of the CUI mode.
+
+- **"cui_file_index"**  
+*default: ["m", "w"]*  
+Color of index number of files in side bar of the CUI mode.
+
+### "jupyter"
+
+- **"input_color"**  
+*default: ["c", null]*  
+Color to highlight input index in jupyter file.
+
+- **"output_color"**  
+*default: ["r", null]*  
+Color to highlight output index in jupyter file.
+
+- **"type_color"**  
+*default: ["g", null]*  
+Color to highlight cell type in jupyter file.
+
+### "hdf5"
+
+- **"type_color"**  
+*default: ["k", "w"]*  
+Color to highlight attributes of data in hdf5 file.
 
