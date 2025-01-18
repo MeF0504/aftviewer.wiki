@@ -338,6 +338,8 @@ Also see [[Extension page|Extension]].
     ----------
     parser: ArgumentParser
         ArgumentParser which optional arguments will be added.
+    kwargs:
+        keyword arguments passed to parser.add_argument function.
 
     Returns
     -------
@@ -352,6 +354,8 @@ Also see [[Extension page|Extension]].
     ----------
     parser: ArgumentParser
         ArgumentParser which optional arguments will be added.
+    kwargs:
+        keyword arguments passed to parser.add_argument function.
 
     Returns
     -------
@@ -366,6 +370,8 @@ Also see [[Extension page|Extension]].
     ----------
     parser: ArgumentParser
         ArgumentParser which optional arguments will be added.
+    kwargs:
+        keyword arguments passed to parser.add_argument function.
 
     Returns
     -------
@@ -380,6 +386,8 @@ Also see [[Extension page|Extension]].
     ----------
     parser: ArgumentParser
         ArgumentParser which optional arguments will be added.
+    kwargs:
+        keyword arguments passed to parser.add_argument function.
 
     Returns
     -------
@@ -394,6 +402,8 @@ Also see [[Extension page|Extension]].
     ----------
     parser: ArgumentParser
         ArgumentParser which optional arguments will be added.
+    kwargs:
+        keyword arguments passed to parser.add_argument function.
 
     Returns
     -------
@@ -408,6 +418,8 @@ Also see [[Extension page|Extension]].
     ----------
     parser: ArgumentParser
         ArgumentParser which optional arguments will be added.
+    kwargs:
+        keyword arguments passed to parser.add_argument function.
 
     Returns
     -------
@@ -422,6 +434,8 @@ Also see [[Extension page|Extension]].
     ----------
     parser: ArgumentParser
         ArgumentParser which optional arguments will be added.
+    kwargs:
+        keyword arguments passed to parser.add_argument function.
 
     Returns
     -------
@@ -444,6 +458,14 @@ Also see [[Extension page|Extension]].
         add optional argument --interactive
     cui: bool
         add optional argument --interactive_cui
+    kwargs_v: dict
+        keyword arguments passed to add_argument for verbose option.
+    kwargs_k: dict
+        keyword arguments passed to add_argument for key option.
+    kwargs_i: dict
+        keyword arguments passed to add_argument for interactive option.
+    kwargs_c: dict
+        keyword arguments passed to add_argument for interactive_cui option.
 
     Returns
     -------

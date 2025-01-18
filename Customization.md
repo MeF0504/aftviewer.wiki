@@ -1,4 +1,3 @@
-
 # Introduction
 
 This page explain how to customize the appearance/behavior of the AFTViewer command.
@@ -93,7 +92,7 @@ Please see [Python document](https://docs.python.org/3/library/pprint.html#pprin
 
 - **"numpy_printoptions"**  
 **type: dictionary**  
-*default: {}*  
+*default: {"threshold": 300}*  
 A dictionary to specify the NumPy print format.
 This dictionary is passed through to the `numpy.set_printoptions()` directly as a keyword argument.
 Please see the [NumPy document](https://numpy.org/doc/stable/reference/generated/numpy.set_printoptions.html) for available options.
@@ -155,6 +154,13 @@ cyan, magenta, or yellow) is available.
 edge color of the displayed model.
 This is only used in Matplotlib.
 The available value is the same as "facecolors".
+
+### "e-mail"
+
+- **"headers"**  
+**type: list of string**  
+*default: ["Subject", "From", "To", "Date"]*  
+List of header names to show.
 
 
 ## "colors"
