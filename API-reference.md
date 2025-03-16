@@ -148,7 +148,7 @@ Also see [[Extension page|Extension]].
     bg: str, int, or None
         The key of the background color. Possible values are the same as fg.
     **kwargs:
-        Keyword arguments passed to the print function.
+        Keyword arguments to be passed to the print function.
 
     Returns
     -------
@@ -163,6 +163,8 @@ Also see [[Extension page|Extension]].
     ----------
     key_name: str
         the key name.
+    **kwargs
+        Keyword arguments to be passed to the print function.
 
     Returns
     -------
@@ -176,7 +178,9 @@ Also see [[Extension page|Extension]].
     Parameters
     ----------
     msg: string
-        error message.
+        Error message.
+    **kwargs
+        Keyword arguments to be passed to the print function.
 
     Returns
     -------
@@ -191,6 +195,8 @@ Also see [[Extension page|Extension]].
     ----------
     msg: string
         warning message.
+    **kwargs
+        Keyword arguments to be passed to the print function.
 
     Returns
     -------

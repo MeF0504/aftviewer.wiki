@@ -9,9 +9,9 @@ Any File Type Viewer (AFTViewer) is a CUI/TUI tool made by Python to view any ki
 ```bash
 usage: aftviewer [-h] [--version] [-t TYPE] file
 
-show the constitution of a file. Supported file types ... hdf5, pickle, numpy,
-np_pickle, tar, zip, sqlite3, raw_image, jupyter, xpm, stl, fits. To see the
-detailed help of each type, type 'aftviewer help -t TYPE'.
+show the constitution of a file.
+Supported file types ... hdf5, pickle, numpy, np_pickle, tar, zip, sqlite3,
+raw_image, jupyter, e-mail, xpm, stl, fits.
 
 positional arguments:
   file                  input file
@@ -21,14 +21,17 @@ options:
   --version, -V         show program's version number and exit
   -t TYPE, --type TYPE  specify the file type. Available types are hdf5,
                         pickle, numpy, np_pickle, tar, zip, sqlite3,
-                        raw_image, jupyter, xpm, stl, fits. "aftviewer help -t
-                        TYPE" will show the detailed help.
+                        raw_image, jupyter, e-mail, xpm, stl, fits. "aftviewer
+                        help -t TYPE" will show the detailed help.
 
-AFTViewer has some subcommands, 'aftviewer help -t TYPE' shows detailed help,
-'aftviewer update' run the update command of AFTViewer, 'aftviewer
-config_list' shows the current optional configuration, 'aftviewer
-shell_completion --bash >> ~/.bashrc' or 'aftviewer shell_completion --zsh >>
-~/.zshrc' set the completion script for bash/zsh.
+AFTViewer has some subcommands,
+  - 'aftviewer help -t TYPE' shows detailed help and available options for
+TYPE,
+  - 'aftviewer update' run the update command of AFTViewer,
+  - 'aftviewer config_list' shows the current optional configuration,
+  - 'aftviewer shell_completion --bash >> ~/.bashrc' or 'aftviewer
+shell_completion --zsh >> ~/.zshrc' set the completion script for bash/zsh.
+
 ```
 
 
@@ -73,3 +76,4 @@ python -m pip install "aftviewer[all] @ git+https://github.com/MeF0504/aftviewer
 # or
 py -m pip install "aftviewer[all] @ git+https://github.com/MeF0504/aftviewer"
 ```
+

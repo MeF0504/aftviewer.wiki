@@ -3,14 +3,14 @@
 You can append a new supporting file type of AFTViewer on your own.
 
 To Do that,
-1. Create a new lib-file in `~/.config/aftviewer/additional_types` directory.
-1. Add a proper setting in the `setting.json` file.
+1. Create a new lib-file.
+1. run `aftviewer-libinstaller LIBFILE`.
 
 The details are in the following.
 
 # 1. Create a new lib-file
 This file is a module dynamically loaded when the file type is specified.  
-The name of this file should be the same as the file type.
+The new file type name is the same as the lib-file name.
 This file should include a `main` function and `add_args`.
 You also need to create a `show_help` function to display the file type specific help message.
 
@@ -107,22 +107,12 @@ and the "file" means otherwise.
 - cpath: pathlib.PurePath  
 
 **Return**
-- None  
+- list of directories, list of files.  
 
 
-# 2. Add a setting
+# 2. Run installer
 
-To recognize the new lib-file as the library of the new file type, you need to add the "additional_types" configuration in the `setting.json` file.
-See [[Customization page|customization]] for the location of the `setting.json` file.
-
-The "additional_types" setting is a dictionary;
-the key is the name of the lib-file without extension, and the value is the extension of the supporting file type with separated by space.
-If the lib-file "png_sample.py" is to show an image file, you should set
-```json
-{
-    "additional_types": {
-        "show_image": "png jpeg jpg"
-    }
-}
-```
-in the `setting.json`.
+To install the lib-file `LIBFILE` at a suitable directory, you can run `aftviewer-libinstaller LIBFILE`.
+This command firstly tests if the lib-file contains the required functions (`main`, `add_args`).
+This command also checks the existence of the `show_help` function and the number of arguments of these functions.
+If the above test passes, this command copies the lib-file and updates a (hidden) configuration file.
