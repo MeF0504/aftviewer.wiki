@@ -76,6 +76,21 @@ Arguments used when opening a file with system command in interactive_cui mode.
 "%c" and "%s" are replaced like "iv_exec_cmd" case,
 "%c" is replaced by "system_cmd" and "%s" is replaced by the file path to open.
 
+- **"timezone"**  
+**type: null/string**  
+*default: null*  
+Timezone of the current system.
+If null is set, use the system default timezone.
+Available timezone names are based on [zoneinfo](https://docs.python.org/ja/3/library/zoneinfo.html).
+
+
+- **"date_format"**  
+**type: string**  
+*default: "%x-%X (%Z)"*  
+String format to show the datetime objects.
+See https://docs.python.org/ja/3/library/datetime.html#format-codes for more information.
+
+
 - **"pp_kwargs"**  
 **type: dictionary**  
 *default: {"compact": true}*  
