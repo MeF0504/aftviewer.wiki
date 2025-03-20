@@ -17,9 +17,10 @@ Also see [[Extension page|Extension]].
         default: "$XDG_CONFIG_HOME/aftviewer" or "~/.config/aftviewer"
     types: dict
         Supported file types and its extensions.
-        This dictionary is overridden by "additional_types" in opts.
     logname: str
         Log name used in logger.
+    pack_list: list[str]
+        List of package names that are installed.
     
 
 # Types
