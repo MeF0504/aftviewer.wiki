@@ -55,6 +55,7 @@ This option is useful when a shell command is set in "image_viewer" since a shel
 **type: list of string**  
 *default: ["%c", "%s"]*  
 Arguments used when the shell command is specified as the image viewer.
+This option is not used when the image viewer command is set from command line.
 Some special keywords are available; "%c" and "%s".
 "%c" is replaced by the command (image viewer).
 "%s" is replaced by the file path of the image.
@@ -168,6 +169,33 @@ The available value is the same as "facecolors".
 **type: list of string**  
 *default: ["Subject", "From", "To", "Date"]*  
 List of header names to show.
+
+### "healpix"
+
+- **"projection"**  
+**type: mollweide, gnomonic, cartesian, or orthographic**  
+*default: "mollweide"*  
+The projection method used to show the map.
+
+- **"map_limit"**  
+**type: [min: float or null, max: float or null]**  
+*default: [null, null]*  
+The minimum and maximum values to show in the map.
+If min is null or min < minimum value of map array data, the minimum value of map array data is used.
+If max is null or max > maximum value of map array data, the maximum value of map array data is used.
+
+
+- **"norm"**  
+**type: hist, log, or None**  
+*default: "None"*  
+The color normalization method used to show the map.
+
+- **"coord"**  
+**type: null or sequence of character (G, E, or C)**  
+*default: null*  
+Setting to describe the coordinate system of the map,
+or a sequence of 2 of these to rotate the map
+from the first to the second coordinate system.
 
 
 ## "colors"
