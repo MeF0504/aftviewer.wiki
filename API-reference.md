@@ -29,13 +29,15 @@ Also see [[Extension page|Extension]].
     wrapper of argument parser. The following attributes are examples
     that are used in some of default file types.
     The actual arguments depends on the file type.
-    Type 'aftviewer help -t <file type>' to see the selectable arguments.
+    Type 'aftviewer - help -t <file type>' to see the selectable arguments.
 
     Attributes:
     file: str
         opened file.
     type: str
         file type.
+    subcmd: str or None
+        subcommand name if specified, otherwise None.
     image_viewer: str
         Image viewer which specify the method to open an image file.
         If image viewer is specified at both command line and setting file

@@ -7,9 +7,11 @@ Any File Type Viewer (AFTViewer) is a CUI/TUI tool made by Python to view any ki
 # Usage
 
 ```bash
-usage: aftviewer [-h] [--version] [-t TYPE] file
+usage: aftviewer [-h] [--version] [-t TYPE]
+                 [- {help,update,config_list,shell_completion}]
+                 file
 
-show the constitution of a file.
+displays the contents of a file.
 Supported file types ... hdf5, pickle, numpy, np_pickle, tar, zip, sqlite3,
 raw_image, jupyter, e-mail, xpm, stl, fits, healpix.
 
@@ -22,15 +24,21 @@ options:
   -t TYPE, --type TYPE  specify the file type. Available types are hdf5,
                         pickle, numpy, np_pickle, tar, zip, sqlite3,
                         raw_image, jupyter, e-mail, xpm, stl, fits, healpix.
-                        "aftviewer help -t TYPE" will show the detailed help.
+                        "aftviewer - help -t TYPE" will show the detailed help
+  - {help,update,config_list,shell_completion}
+                        run subcommand and exit
 
-AFTViewer has some subcommands,
-  - 'aftviewer help -t TYPE' shows detailed help and available options for
-TYPE,
-  - 'aftviewer update' run the update command of AFTViewer,
-  - 'aftviewer config_list' shows the current optional configuration,
-  - 'aftviewer shell_completion --bash >> ~/.bashrc' or 'aftviewer
-shell_completion --zsh >> ~/.zshrc' set the completion script for bash/zsh.
+AFTViewer has some optional subcommands;
+ - aftviewer - help -t TYPE
+       shows detailed help and available options for the TYPE.
+ - aftviewer - update
+       runs the update command of AFTViewer.
+ - aftviewer - config_list [-t TYPE]
+       shows the current optional configuration.
+       If TYPE is specified, shows the configuration for the TYPE.
+ - aftviewer - shell_completion --bash >> ~/.bashrc
+   aftviewer - shell_completion --zsh >> ~/.zshrc
+        sets the completion script for bash/zsh.
 
 ```
 
