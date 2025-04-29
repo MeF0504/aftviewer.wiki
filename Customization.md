@@ -140,6 +140,11 @@ This option is overwritten by the '--encoding' command-line option.
 *default: false*  
  If true, show `(current index)/(number of cells)` at the cell number line.
 
+- **"encoding"**  
+**type: string**  
+*default: "utf-8"*  
+The encoding used to load the Jupyter file.
+
 ### "stl"
 
 - **"viewer"**  
@@ -153,14 +158,19 @@ Currently "matplotlib" or "plotly" is supported.
 *default: null*  
 face color of the displayed model.
 Since this parameter is used in both Matplotlib and Plotly, available values are limited.
-null, full-color code (#xxxxxx), or color name (black, white, red, green, blue,
-cyan, magenta, or yellow) is available.
+null, full-color code (#xxxxxx), or color name (black, white, red, green, blue, cyan, magenta, or yellow) is available.
 
 - **"edgecolors"**  
 **type: null/string**  
 *default: "black"*  
 edge color of the displayed model.
 This is only used in Matplotlib.
+The available value is the same as "facecolors".
+
+- **"backgroundcolors"**  
+**type: null/string**  
+*default: null*  
+background color of the display.
 The available value is the same as "facecolors".
 
 ### "e-mail"
