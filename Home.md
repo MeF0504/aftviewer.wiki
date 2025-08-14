@@ -13,7 +13,7 @@ usage: aftviewer [-h] [--version] [-t TYPE]
 
 displays the contents of a file.
 Supported file types ... hdf5, pickle, numpy, np_pickle, tar, zip, sqlite3,
-raw_image, jupyter, e-mail, xpm, stl, fits, healpix.
+raw_image, jupyter, e-mail, xpm, stl, fits, healpix, excel.
 
 positional arguments:
   file                  input file
@@ -21,10 +21,9 @@ positional arguments:
 options:
   -h, --help            show this help message and exit
   --version, -V         show program's version number and exit
-  -t TYPE, --type TYPE  specify the file type. Available types are hdf5,
-                        pickle, numpy, np_pickle, tar, zip, sqlite3,
-                        raw_image, jupyter, e-mail, xpm, stl, fits, healpix.
-                        "aftviewer - help -t TYPE" will show the detailed help
+  -t TYPE, --type TYPE  specify the file type. See above for available file
+                        types. "aftviewer - help -t TYPE" will show the
+                        detailed help
   - {help,update,config_list,shell_completion}
                         run subcommand and exit
 

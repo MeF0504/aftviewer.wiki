@@ -145,6 +145,16 @@ This option is overwritten by the '--encoding' command-line option.
 *default: "utf-8"*  
 The encoding used to load the Jupyter file.
 
+- **"syntax_highlight"**  
+**type: bool**  
+*default: true*  
+If true and 'pygments' is installed, syntax highlight is applied to the code cells in Jupyter file.
+
+- **"highlight_style"**  
+**type: string**  
+*default: "default"*  
+The style of syntax highlight. See [Pygments styles](https://pygments.org/styles/) for available styles.
+
 ### "stl"
 
 - **"viewer"**  
