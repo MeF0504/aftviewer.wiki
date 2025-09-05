@@ -4,7 +4,7 @@ You can append a new supporting file type of AFTViewer on your own.
 
 To Do that,
 1. Create a new lib-file.
-1. run `aftviewer-libinstaller LIBFILE`.
+1. run `aftviewer-libinstaller LIBFILE [ext1 ext2 ...]`.
 
 The details are in the following.
 
@@ -112,7 +112,8 @@ and the "file" means otherwise.
 
 # 2. Run installer
 
-To install the lib-file `LIBFILE` at a suitable directory, you can run `aftviewer-libinstaller LIBFILE`.
+To install the lib-file `LIBFILE` at a suitable directory, you can run `aftviewer-libinstaller LIBFILE [ext1 ext2 ...]`.
 This command firstly tests if the lib-file contains the required functions (`main`, `add_args`).
 This command also checks the existence of the `show_help` function and the number of arguments of these functions.
 If the above test passes, this command copies the lib-file and updates a (hidden) configuration file.
+The optional arguments `ext1`, `ext2`, ... are the file extensions (without dot) that will be associated with this file type.
