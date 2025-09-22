@@ -298,9 +298,10 @@ Also see [[Extension page|Extension]].
 
     Parameters
     ----------
-    data: numpy.ndarray
+    data: array-like
         Data to be shown as an image. the shape of the data should be
         (h, w, 3) or (h, w, 4).
+        Some image viewers requires numpy.ndarray data.
     name: str
         The name of the image.
     args: Args
