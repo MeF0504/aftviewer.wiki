@@ -5,6 +5,7 @@ Also see [[Extension page|Extension]].
 
 # Variables
 ## GLOBAL_CONF
+```python
 
 Global configuration variable.
 This variable contains following attributes.
@@ -22,9 +23,11 @@ logname: str
 pack_list: list[str]
     List of package names that are installed.
 
+```
 
 # Types
 ## Args
+```python
 
 wrapper of argument parser. The following attributes are examples
 that are used in some of default file types.
@@ -58,8 +61,10 @@ output: str
 Note that verbose, key, interactive, and interactive_cui options
 are exclusive.
 
+```
 
 ## ReturnMessage
+```python
 
 class for returned message.
 
@@ -69,9 +74,11 @@ message: str
 error: bool
     True if this message is an error.
 
+```
 
 # Functions
 ## args_chk
+```python
 
 return True if a given attribute is set in args.
 NOTE: This function supports only default attributes.
@@ -88,8 +95,10 @@ Returns
 bool
     Return True if the attribute is set correctly.
 
+```
 
 ## get_config
+```python
 
 get the current configuration value.
 
@@ -108,8 +117,10 @@ Returns
 Any
     Return specified configuration value. If it is not set, return None.
 
+```
 
 ## get_col
+```python
 
 get the color id of a given name.
 
@@ -132,8 +143,10 @@ str, int, or None
 str, int, or None
     foreground color id. If the name is incorrect, return None.
 
+```
 
 ## cprint
+```python
 
 print message in color.
 
@@ -157,8 +170,10 @@ Returns
 -------
 None
 
+```
 
 ## print_key
+```python
 
 print the key name with emphasis.
 
@@ -173,8 +188,10 @@ Returns
 -------
 None
 
+```
 
 ## print_error
+```python
 
 print error message.
 
@@ -189,8 +206,10 @@ Returns
 -------
 None
 
+```
 
 ## print_warning
+```python
 
 print warning message.
 
@@ -205,8 +224,10 @@ Returns
 -------
 None
 
+```
 
 ## interactive_view
+```python
 
 provide the interactive UI to show the contents.
 
@@ -238,8 +259,10 @@ Returns
 -------
 None
 
+```
 
 ## run_system_cmd
+```python
 
 open the file using the system command.
 
@@ -253,8 +276,10 @@ Returns
 bool
     Return True if the command succeeded, otherwise False.
 
+```
 
 ## is_image
+```python
 
 judge whether the file of a given path is an image file.
 
@@ -268,8 +293,10 @@ Returns
 bool
     return True if the file is judged as an image file.
 
+```
 
 ## show_image_file
+```python
 
 show an image file with the image viewer.
 
@@ -291,8 +318,10 @@ True, False, or None
     False if opening file failed.
     If a module to open the image is not found, return None.
 
+```
 
 ## show_image_ndarray
+```python
 
 show a given ndArray as an image with the image viewer.
 
@@ -318,8 +347,10 @@ bool
     False if opening file failed.
     If a module to open the image is not found, return None.
 
+```
 
 ## help_template
+```python
 
 offer a template for help messages.
 
@@ -339,8 +370,10 @@ Returns
 str
     the help message.
 
+```
 
 ## add_args_imageviewer
+```python
 
 add optional argument --image_viewer.
 
@@ -355,8 +388,10 @@ Returns
 -------
 None
 
+```
 
 ## add_args_encoding
+```python
 
 add optional argument --encoding.
 
@@ -371,8 +406,10 @@ Returns
 -------
 None
 
+```
 
 ## add_args_output
+```python
 
 add optional argument --output.
 
@@ -387,8 +424,10 @@ Returns
 -------
 None
 
+```
 
 ## add_args_verbose
+```python
 
 add optional argument --verbose.
 
@@ -403,8 +442,10 @@ Returns
 -------
 None
 
+```
 
 ## add_args_key
+```python
 
 add optional argument --key.
 
@@ -419,8 +460,10 @@ Returns
 -------
 None
 
+```
 
 ## add_args_interactive
+```python
 
 add optional argument --interactive.
 
@@ -435,8 +478,10 @@ Returns
 -------
 None
 
+```
 
 ## add_args_cui
+```python
 
 add optional argument --interactive_cui.
 
@@ -451,8 +496,10 @@ Returns
 -------
 None
 
+```
 
 ## add_args_specification
+```python
 
 add optional arguments that are used to specify items.
 
@@ -481,8 +528,10 @@ Returns
 -------
 None
 
+```
 
 ## interactive_cui
+```python
 
 provide the CUI (TUI) to show the contents.
 
@@ -514,4 +563,5 @@ Returns
 -------
 None
 
+```
 
