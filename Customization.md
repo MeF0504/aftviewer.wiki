@@ -217,6 +217,14 @@ Setting to describe the coordinate system of the map,
 or a sequence of 2 of these to rotate the map
 from the first to the second coordinate system.
 
+### "root"
+
+- **"drawer"**  
+**type: string/null**  
+*default: "matplotlib"*  
+The method to draw the contents in the ROOT file.
+Selectable methods are null, "matplotlib" and "ROOT".
+
 
 ## "colors"
 **type: dictionary**  
