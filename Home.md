@@ -13,7 +13,7 @@ usage: aftviewer [-h] [--version] [-t TYPE]
 
 displays the contents of a file.
 Supported file types ... hdf5, pickle, numpy, np_pickle, tar, zip, sqlite3,
-raw_image, jupyter, e-mail, xpm, stl, fits, healpix, excel, root.
+raw_image, jupyter, e-mail, xpm, stl, fits, healpix, excel, root, plist.
 
 positional arguments:
   file                  input file
@@ -31,7 +31,9 @@ AFTViewer has some optional subcommands;
  - aftviewer - help -t TYPE
        shows detailed help and available options for the TYPE.
  - aftviewer - update
-       runs the update command of AFTViewer.
+       runs the update of AFTViewer.
+ - aftviewer - update -t TYPE
+       install/update the packages required in the TYPE.
  - aftviewer - config_list [-t TYPE]
        shows the current optional configuration.
        If TYPE is specified, shows the configuration for the TYPE.

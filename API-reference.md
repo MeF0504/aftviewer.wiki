@@ -278,6 +278,89 @@ bool
 
 ```
 
+## show_keys_dict
+```python
+
+Show the detailed information of specified keys in the dictionary.
+If key is an empty list, list all the keys in the dictionary.
+
+Parameters
+----------
+data: dict
+    target data.
+key: list[Any]
+    List of keys to be shown.
+
+Returns
+-------
+None
+
+```
+
+## get_item_dict
+```python
+
+Get the value of the specified path.
+
+Parameters
+----------
+data: dict
+    target data.
+cpath: str
+    path to the item. In this function, the dictionary is treated
+    like a directory, and other values are treated like files.
+
+Returns
+-------
+None
+
+```
+
+## get_contents_dict
+```python
+
+Get lists of directories and files for a specified path.
+This function is available as the input to the interactive
+and interactive_cui viewers.
+See https://github.com/MeF0504/aftviewer/wiki/Extension#get_contents.
+
+Parameters
+----------
+data: dict
+    target data.
+path: str
+    path to the item.
+
+Returns
+-------
+list[str], list[str]
+    lists of directories and files.
+
+```
+
+## show_func_dict
+```python
+
+Return the detailed information of the specified path.
+This function is available as the input to the interactive
+and interactive_cui viewers.
+See https://github.com/MeF0504/aftviewer/wiki/Extension#show_func.
+
+Parameters
+----------
+data: dict
+    target data.
+cpath: str
+    path to the item shown.
+
+Returns
+-------
+ReturnMessage
+    result message. This includes the detailed information message
+    of the specified path and the flag of the error message.
+
+```
+
 ## is_image
 ```python
 
