@@ -16,11 +16,11 @@ debug: bool
 conf_dir: pathlib.Path
     Configuration directory.
     default: "$XDG_CONFIG_HOME/aftviewer" or "~/.config/aftviewer"
-types: dict
+types: MappingProxyType[str, str]
     Supported file types and its extensions.
 logname: str
     Log name used in logger.
-pack_list: list[str]
+pack_list: tuple[str, ...]
     List of package names that are installed.
 
 ```
@@ -142,6 +142,22 @@ str, int, or None
     foreground color id. If the name is incorrect, return None.
 str, int, or None
     foreground color id. If the name is incorrect, return None.
+
+```
+
+## get_args
+```python
+
+Return the NameSpace of the argument specified on the command line.
+
+Parameters
+----------
+None
+
+Returns
+-------
+Args
+    NameSpace of the argument
 
 ```
 
