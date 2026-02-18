@@ -31,7 +31,14 @@ See [[API reference page|API-reference]] for available functions.
     more information and [[args|API-reference#Args]] for default-used arguments.
 
 **Return**
-- None
+- int  
+    This returned value is used as the exit status.
+    There are no strict rules for the exit status of aftviewer, but basically I use  
+        0: success  
+        1: file not found  
+        2: Invalid input  
+        3: failed to load library
+
 
 ## add_args function
 
