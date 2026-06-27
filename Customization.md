@@ -2,19 +2,19 @@
 
 This page explain how to customize the appearance/behavior of the AFTViewer command.
 
-## setting.json
+## setting.toml
 
-You can change some setting values by creating `setting.json` file in the configuration directory.
+You can change some setting values by creating `setting.toml` file in the configuration directory.
 If AFTViewer find `$XDG_CONFIG_HOME` variable, the configuration directory is
 `$XDG_CONFIG_HOME/aftviewer`.
 Otherwise the directory is `~/.config/aftviewer`.
 
-Sample: [sample.json](https://github.com/MeF0504/aftviewer/blob/main/samples/setting_sample.json)  
-Default values: [default.json](https://github.com/MeF0504/aftviewer/blob/main/aftviewer/core/default.json)
+Sample: [sample.toml](https://github.com/MeF0504/aftviewer/blob/main/samples/setting_sample.toml)  
+Default values: [default.toml](https://github.com/MeF0504/aftviewer/blob/main/aftviewer/core/default.toml)
 
 # parameters
 
-This json file should be consist of one dictionary.
+This toml file should be consist of one dictionary.
 The keys could be specified in this dictionary are "config", and "colors".  
 The details are following.
 
@@ -41,7 +41,7 @@ If "PIL" is set,
 Key names in "iv_cmds" are also settable.
 See the "iv_cmds" section below for more details.
 If set to empty, search the possible modules from "PIL", "matplotlib", "cv2", and "bokeh".
-If the image viewer is specified in both the json file and a command-line argument, the command-line argument is applied.
+If the image viewer is specified in both the toml file and a command-line argument, the command-line argument is applied.
 
 - **"image_viewer_cui"**  
 **type: string**  
