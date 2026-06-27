@@ -16,12 +16,16 @@ debug: bool
 conf_dir: pathlib.Path
     Configuration directory.
     default: "$XDG_CONFIG_HOME/aftviewer" or "~/.config/aftviewer"
-types: MappingProxyType[str, str]
+types: MappingProxyType[str]
     Supported file types and its extensions.
 logname: str
     Log name used in logger.
 pack_list: tuple[str, ...]
     List of package names that are installed.
+add_viewers: dict[str, list[str, str]]
+    Additional viewers information (version, library path).
+add_image_viewers: dict[str, list[str, str]]
+    Additional image viewers information (version, library path).
 
 ```
 
@@ -138,10 +142,10 @@ filetype: str or None
 
 Returns
 -------
-str, int, or None
+str or int
     foreground color id. If the name is incorrect, return None.
-str, int, or None
-    foreground color id. If the name is incorrect, return None.
+str or int
+    background color id. If the name is incorrect, return None.
 
 ```
 
